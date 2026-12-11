@@ -14,8 +14,10 @@ mode = "dark"
 
 # ── Brand core ──────────────────────────────────────────────
 accent               = "#4dd6c8"   # fuchsblau · teal — Identitaet, Focus, Signet
-selection            = "#4dd6c8"   # teal — Auswahl ist Bezeichner
-selection_foreground = "#1a2234"   # bg invertiert auf teal
+selection            = "#245a63"   # teal, gedaempft — Auswahlflaeche; traegt hellen Text
+                                   # auch dort, wo Templates selection_foreground
+                                   # nicht lesen (z. B. t3code)
+selection_foreground = "#cdd6ee"   # foreground · 5.3:1 auf selection
 muted                = "#4e5784"   # accent-mut — comments, muted content
 hairline             = "#3a4360"   # Struktur-Hairline — Boxen, Karten, Separatoren
                                    # (btop-Boxen, shell.*.toml-Borders; kein Akzent)

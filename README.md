@@ -37,10 +37,9 @@ point in each image; teal (`#4dd6c8`) appears only as light. Cycle with
 |---|---|---|
 | `colors.toml` | yes | charter · semantic Quattro tokens |
 | `backgrounds/` | yes | the fuchslicht series |
-| `icons.theme` | yes | `Yaru-blue` (matched hue) |
-| `unlock.png` + previews | yes | lock-screen signet, switcher previews |
+| `preview.png` | yes | theme switcher preview |
 | `btop.theme` | override | gradient ends on fuchs · never magenta |
-| `hyprland.lua` | override | 1px border, teal active / accent-mut inactive; gaps 8/16, rounding 0, no shadow |
+| `hyprland.lua` | manual extra | 1px border, gaps 8/16, rounding 0, no shadow — **not applied by `omarchy theme install`**, see below |
 | `shell.*.toml` | override | hairline frames (`#3a4360`) for OSD/popups, tooltips, menu, launcher |
 
 Everything else (Alacritty/Foot/Kitty/Ghostty, Helix, Neovim via aether,
@@ -76,6 +75,13 @@ defaults. Touching them requires an ADR:
    derived from the only sanctioned warm color instead of opening a new
    hue.
 
+3. **Selection is dimmed teal (`#245a63`), not teal.** Some generated
+   configs put light text on `selection` without reading
+   `selection_foreground` — t3code pairs it with `bright_foreground`,
+   which left full teal at 1.5:1. The dimmed surface carries `foreground`
+   at 5.3:1 everywhere. Teal stays the accent, the focus and the active
+   border.
+
 *Abandoned with Quattro:* the teal terminal cursor from v0.2. Omarchy now
 pins the cursor system-wide to `bright_foreground`; overriding it would
 cost four hand-maintained terminal configs — the opposite of restraint.
@@ -95,12 +101,28 @@ omarchy theme refresh && nautilus -q
 
 GTK apps read the CSS only at startup; restart running apps once.
 
+## Extra: Hyprland geometry
+
+Omarchy drops every `*.lua` from a theme installed with
+`omarchy theme install`, because Hyprland would run it at login. The
+border *colors* still arrive — teal active, accent-mut inactive, both
+generated from `colors.toml` — but the geometry in `hyprland.lua` does
+not: 1px border, gaps 8/16, rounding 0, no shadow, terminal opacity
+0.97/0.95.
+
+To get the full doctrine, read [`hyprland.lua`](hyprland.lua) and copy the
+`general`, `decoration` and window-rule parts into
+`~/.config/hypr/looknfeel.lua`. Note that this is your own Hyprland
+config: the geometry then applies under every theme, not only fuchsblau.
+
+A theme directory you wrote yourself, or a symlink to your own working
+copy in `~/.config/omarchy/themes/`, is unrestricted and uses the file as
+shipped.
+
 ## License & attribution
 
 MIT — see [`LICENSE`](LICENSE). © 2026 Matthias Nitsch.
 
-- `icons.theme` references the **Yaru** icon set (Ubuntu/Canonical) —
-  CC-BY-SA / GPL.
 - `backgrounds/0..2` — the **fuchslicht** series — are AI-generated
   (Google Nano Banana Pro, `gemini-3-pro-image`) and graded onto the
   charter ramp. Briefing and full prompts are documented in
