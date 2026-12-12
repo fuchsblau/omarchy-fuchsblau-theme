@@ -31,12 +31,16 @@ point in each image; teal (`#4dd6c8`) appears only as light. Cycle with
 |---|---|---|
 | ![coast](backgrounds/0-fuchslicht-kueste.jpg) | ![ridge](backgrounds/1-fuchslicht-bergkamm.jpg) | ![fjord](backgrounds/2-fuchslicht-fjord.jpg) |
 
+Each wallpaper ships with a matching 4K (`3840×2160`, 24 fps) intro animation in
+`backgrounds/intros/` for Omarchy's background intro system. Generators live in
+`scripts/intros/` (`./scripts/intros/build.sh [4k|1440p]`).
+
 ## What the theme ships
 
 | File | Required? | Source |
 |---|---|---|
 | `colors.toml` | yes | charter · semantic Quattro tokens |
-| `backgrounds/` | yes | the fuchslicht series |
+| `backgrounds/` | yes | the fuchslicht series + 4K intro animations (`intros/`) |
 | `preview.png` | yes | theme switcher preview |
 | `btop.theme` | override | gradient ends on fuchs · never magenta |
 | `hyprland.lua` | manual extra | 1px border, gaps 8/16, rounding 0, no shadow — **not applied by `omarchy theme install`**, see below |
