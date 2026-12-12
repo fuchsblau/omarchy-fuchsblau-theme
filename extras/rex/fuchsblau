@@ -1,0 +1,23 @@
+# fuchsblau — Ghostty-format palette for Rex (generated from colors.toml)
+background = #1a2234
+foreground = #cdd6ee
+cursor-color = #e0e8ff
+cursor-text = #1a2234
+selection-background = #245a63
+selection-foreground = #cdd6ee
+palette = 0=#1a2234
+palette = 1=#e89a8a
+palette = 2=#86c79c
+palette = 3=#f0a060
+palette = 4=#88aede
+palette = 5=#c79dc9
+palette = 6=#4dd6c8
+palette = 7=#cdd6ee
+palette = 8=#4e5784
+palette = 9=#f0ada0
+palette = 10=#9cd5ae
+palette = 11=#f4b478
+palette = 12=#a0bee6
+palette = 13=#d7afda
+palette = 14=#6fdfd0
+palette = 15=#e0e8ff

@@ -119,6 +119,19 @@ A theme directory you wrote yourself, or a symlink to your own working
 copy in `~/.config/omarchy/themes/`, is unrestricted and uses the file as
 shipped.
 
+## Extra: Rex (macOS / iPadOS)
+
+The same palette for the [Rex](https://superlogical.com/rex) terminal
+app, in the two formats its importer accepts:
+
+- [`extras/rex/fuchsblau`](extras/rex/fuchsblau) — Ghostty format
+- [`extras/rex/fuchsblau.itermcolors`](extras/rex/fuchsblau.itermcolors) — iTerm format
+
+In Rex, open Settings > Themes > Import Theme, pick one of the files, then
+select fuchsblau under Dark Mode. Both carry the stage, the dimmed
+selection and the 16 ANSI colors exactly as Omarchy generates them for
+Ghostty.
+
 ## License & attribution
 
 MIT — see [`LICENSE`](LICENSE). © 2026 Matthias Nitsch.
